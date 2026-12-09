@@ -36,7 +36,6 @@ def get_sinks():
 def set_sink(user_choice):
     for sink in sinks:
         if sink["id"] == user_choice:
-            print(f"Audio re-routed to {sink["description"]}")
             subprocess.run(["pactl", "set-default-sink", sink["name"]])
 
 class Tuimix(App):
@@ -47,9 +46,9 @@ class Tuimix(App):
         Binding("r", "reset_vol", "Reset vol to 50%"),
         Binding("q", "quit", "Quit"),
     ]
-    def compose(self) -> ComposeResult:
-        yield Header()
 
+    def compose(self) -> ComposeResult:
+        #yield Header()
         options = []
         for sink in sinks:
             filled = int(sink["volume"] / 5)
@@ -58,7 +57,6 @@ class Tuimix(App):
             tick = "✓ " if sink["name"] == clean_default_sink else ""
             muted = "['MUTED'] " if sink["is_muted"] else ""
             options.append(Option(f"{tick}{muted}{sink['description']} \n {bar}", id=sink["id"]))
-
         yield OptionList(*options)
         yield Footer()
 
